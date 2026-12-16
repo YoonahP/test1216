@@ -26,8 +26,7 @@ def home(request):
 
 def product_list(request):
     """본사 상품 목록. ?category=<slug>로 종류를 고른다. 판매 중지 상품은 보여 주지 않는다(R1)."""
-    # 목록에 보이는 재료 · 영업 매장 재고 · 숨기지 않은 리뷰를 상품 수와 상관없이 쿼리 한 번씩으로 가져온다.
-    # 요청 안에서만 쓰고 저장해 두지 않으므로 바뀐 재고 · 리뷰는 다음 요청에 바로 보인다(R7).
+    # 줄마다 DB를 다시 치지 않도록 종류 · 재료 · 영업 매장 재고 · 숨기지 않은 리뷰를 미리 가져온다.
     products = (
         Product.objects.filter(is_active=True)
         .select_related("category")
